@@ -19,6 +19,7 @@ Deweather is a beautiful weather app that allows users to search for any city an
 - [x] Beautiful gradient UI design
 - [x] Weather card component with real-time data
 - [x] Responsive design
+- [x] Live local time display with timezone support
 
 ## Current Structure
 
@@ -40,6 +41,7 @@ The Deweather app is complete and functional with:
 3. Beautiful gradient UI with weather emojis
 4. Temperature, humidity, wind speed, and precipitation display
 5. Responsive design for all devices
+6. Live local time display that updates every second based on the city's timezone
 
 ## Quick Start Guide
 

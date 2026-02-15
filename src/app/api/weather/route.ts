@@ -34,7 +34,7 @@ export async function GET(request: Request) {
     }
 
     const location = geoData.results[0];
-    const { latitude, longitude, name, country } = location;
+    const { latitude, longitude, name, country, timezone } = location;
 
     // Get weather data
     const weatherResponse = await fetch(
@@ -86,6 +86,7 @@ export async function GET(request: Request) {
         country,
         latitude,
         longitude,
+        timezone: timezone || weatherData.timezone || "UTC",
       },
       weather: {
         temperature: Math.round(current.temperature_2m),

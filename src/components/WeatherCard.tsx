@@ -1,11 +1,12 @@
 "use client";
 
-import { useState } from "react";
+import { useState, useEffect } from "react";
 
 interface WeatherData {
   location: {
     name: string;
     country: string;
+    timezone: string;
   };
   weather: {
     temperature: number;
@@ -23,6 +24,29 @@ export default function WeatherCard() {
   const [weather, setWeather] = useState<WeatherData | null>(null);
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState("");
+  const [currentTime, setCurrentTime] = useState<string>("");
+
+  // Update time every second
+  useEffect(() => {
+    if (!weather?.location.timezone) return;
+
+    const updateTime = () => {
+      const now = new Date();
+      const timeString = now.toLocaleTimeString("en-US", {
+        timeZone: weather.location.timezone,
+        hour: "2-digit",
+        minute: "2-digit",
+        second: "2-digit",
+        hour12: true,
+      });
+      setCurrentTime(timeString);
+    };
+
+    updateTime();
+    const interval = setInterval(updateTime, 1000);
+
+    return () => clearInterval(interval);
+  }, [weather?.location.timezone]);
 
   const getWeatherEmoji = (code: number): string => {
     if (code === 0 || code === 1) return "☀️";
@@ -97,6 +121,11 @@ export default function WeatherCard() {
               {weather.location.name}
             </h2>
             <p className="text-white/70">{weather.location.country}</p>
+            {currentTime && (
+              <div className="mt-2 text-2xl font-semibold text-blue-200">
+                🕐 {currentTime}
+              </div>
+            )}
           </div>
 
           <div className="text-center mb-8">
