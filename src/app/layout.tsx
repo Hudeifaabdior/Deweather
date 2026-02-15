@@ -13,8 +13,8 @@ const geistMono = Geist_Mono({
 });
 
 export const metadata: Metadata = {
-  title: "Next.js Template",
-  description: "A minimal Next.js starter template",
+  title: "Deweather - Your Weather Companion",
+  description: "Get accurate weather forecasts for any location",
 };
 
 export default function RootLayout({
